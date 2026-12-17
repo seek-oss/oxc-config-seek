@@ -1,9 +1,9 @@
-import { defineConfig } from 'oxlint';
+import { defineConfig, type OxlintConfig } from 'oxlint';
 
 import { allGlob, cypressGlob, jsGlob, tsGlob } from './globs.ts';
 import { resolvePlugin } from './internal.ts';
 
-export default defineConfig({
+const config: OxlintConfig = defineConfig({
   plugins: ['eslint', 'import', 'typescript', 'node', 'unicorn'],
 
   categories: {
@@ -222,3 +222,5 @@ export default defineConfig({
     },
   ],
 });
+
+export default config;

@@ -1,6 +1,36 @@
-import { defineConfig, type OxfmtConfig } from 'oxfmt';
+import { defineConfig } from 'oxfmt';
 
-export const defaults = {
+// Spelled out because `isolatedDeclarations` cannot infer the nested literal
+// tuples. `defineConfig` below still checks this against `OxfmtConfig`.
+type Defaults = {
+  readonly singleQuote: true;
+  readonly tabWidth: 2;
+  readonly trailingComma: 'all';
+  readonly printWidth: 80;
+  readonly sortPackageJson: true;
+  readonly sortImports: {
+    readonly ignoreCase: false;
+    readonly groups: [
+      'builtin',
+      'external',
+      'parent',
+      'sibling',
+      'index',
+      ['internal', 'subpath', 'unknown'],
+    ];
+  };
+  readonly ignorePatterns: [
+    'dist',
+    '/.gantry/**/*.yaml',
+    '/.gantry/**/*.yml',
+    'gantry*.yaml',
+    'gantry*.yml',
+    'pnpm-lock.yaml',
+    'coverage',
+  ];
+};
+
+export const defaults: Defaults = {
   singleQuote: true,
   tabWidth: 2,
   trailingComma: 'all',
@@ -28,6 +58,8 @@ export const defaults = {
     'pnpm-lock.yaml',
     'coverage',
   ],
-} as const satisfies OxfmtConfig;
+};
 
-export default defineConfig(defaults);
+const config: Defaults = defineConfig(defaults);
+
+export default config;
