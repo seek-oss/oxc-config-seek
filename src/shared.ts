@@ -165,15 +165,6 @@ export default defineConfig({
         'arrow-body-style': ['error', 'as-needed'],
         'no-shadow': 'off',
         'typescript/no-shadow': 'error',
-        'typescript-js/naming-convention': [
-          'error',
-          {
-            selector: 'typeLike',
-            format: ['PascalCase'],
-            leadingUnderscore: 'allow',
-          },
-          { selector: 'enum', format: null },
-        ],
 
         'typescript/consistent-type-imports': [
           'error',
@@ -190,10 +181,7 @@ export default defineConfig({
 
         'import-zod/prefer-zod-namespace': 'error',
       },
-      jsPlugins: [
-        resolvePlugin('oxc-config-seek/plugins/typescript'),
-        resolvePlugin('oxlint-plugin-import-zod'),
-      ],
+      jsPlugins: [resolvePlugin('oxlint-plugin-import-zod')],
     },
     {
       files: [jsGlob],
@@ -220,8 +208,6 @@ export default defineConfig({
     },
     {
       files: [cypressGlob],
-      jsPlugins: [resolvePlugin('eslint-plugin-cypress')],
-
       env: {
         browser: true,
         mocha: true,
@@ -232,12 +218,6 @@ export default defineConfig({
         expect: 'readonly',
         assert: 'readonly',
         chai: 'readonly',
-      },
-      rules: {
-        'cypress/no-assigning-return-values': 'error',
-        'cypress/no-async-tests': 'error',
-        'cypress/no-unnecessary-waiting': 'error',
-        'cypress/unsafe-to-chain-command': 'error',
       },
     },
   ],

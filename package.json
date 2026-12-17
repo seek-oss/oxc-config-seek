@@ -22,8 +22,6 @@
     "./extensions": "./dist/extensions.mjs",
     "./globs": "./dist/globs.mjs",
     "./oxfmt": "./dist/oxfmt/index.mjs",
-    "./plugins/react": "./dist/plugins/react.mjs",
-    "./plugins/typescript": "./dist/plugins/typescript.mjs",
     "./vitest": "./dist/vitest/index.mjs",
     "./vitest/base": "./dist/vitest/base.mjs",
     "./package.json": "./package.json"
@@ -42,9 +40,6 @@
     "version": "changeset version && oxfmt"
   },
   "dependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.67.0",
-    "eslint-plugin-cypress": "^6.4.4",
-    "eslint-plugin-react": "^7.37.5",
     "oxlint-plugin-eslint": "^1.80.0",
     "oxlint-plugin-import-zod": "^1.0.1"
   },
