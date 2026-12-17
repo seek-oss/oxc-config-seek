@@ -89,9 +89,9 @@ files instead.
 to copy them or keep them in sync:
 
 ```ts
-import { defineConfig } from 'oxlint';
-import config from 'oxc-config-seek/vitest/base';
 import { testGlobs, tsGlob } from 'oxc-config-seek/globs';
+import config from 'oxc-config-seek/vitest/base';
+import { defineConfig } from 'oxlint';
 
 export default defineConfig({
   extends: [config],
