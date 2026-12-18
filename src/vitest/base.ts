@@ -1,9 +1,9 @@
-import { defineConfig } from 'oxlint';
+import { defineConfig, type OxlintConfig } from 'oxlint';
 
 import { testGlobs } from '../globs.ts';
 import shared from '../shared.ts';
 
-export default defineConfig({
+const config: OxlintConfig = defineConfig({
   extends: [shared],
   overrides: [
     {
@@ -32,3 +32,5 @@ export default defineConfig({
     },
   ],
 });
+
+export default config;

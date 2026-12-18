@@ -1,8 +1,8 @@
-import { defineConfig } from 'oxlint';
+import { defineConfig, type OxlintConfig } from 'oxlint';
 
 import { allGlob, tsGlob } from './globs.ts';
 
-export default defineConfig({
+const config: OxlintConfig = defineConfig({
   plugins: ['react'],
 
   overrides: [
@@ -52,3 +52,5 @@ export default defineConfig({
     ],
   },
 });
+
+export default config;
