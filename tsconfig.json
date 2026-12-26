@@ -3,6 +3,9 @@
   "compilerOptions": {
     "noEmit": true,
     "incremental": true,
+    "module": "nodenext",
+    "target": "esnext",
+    "types": ["node"],
     "allowImportingTsExtensions": true
   },
   "include": ["src", "oxlint.config.ts", "oxfmt.config.ts", "tsdown.config.ts"]

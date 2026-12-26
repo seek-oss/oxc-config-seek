@@ -15,6 +15,8 @@ export default defineConfig({
   dts: true,
   exports: true,
   failOnWarn: true,
+  // Logged by rolldown-plugin-dts whenever it emits types with TypeScript 7.
+  suppressWarnings: 'TypeScript Go is experimental',
   checks: {
     legacyCjs: false,
   },
