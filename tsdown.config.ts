@@ -1,6 +1,6 @@
-import { defineConfig, type UserConfig } from 'tsdown';
+import { defineConfig } from 'tsdown';
 
-const config: UserConfig = defineConfig({
+export default defineConfig({
   entry: [
     'src/index.ts',
     'src/base.ts',
@@ -15,6 +15,8 @@ const config: UserConfig = defineConfig({
   dts: true,
   exports: true,
   failOnWarn: true,
+  // Logged by rolldown-plugin-dts whenever it emits types with TypeScript 7.
+  suppressWarnings: 'TypeScript Go is experimental',
   checks: {
     legacyCjs: false,
   },
@@ -23,5 +25,3 @@ const config: UserConfig = defineConfig({
     profile: 'esm-only',
   },
 });
-
-export default config;

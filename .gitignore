@@ -1,3 +1,4 @@
+node_modules/
+*.log
 *.tsbuildinfo
 dist
-node_modules/

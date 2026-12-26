@@ -1,11 +1,9 @@
-import { defineConfig, type OxlintConfig } from 'oxlint';
+import { defineConfig } from 'oxlint';
 
 import react from '../react.ts';
 
 import base from './base.ts';
 
-const config: OxlintConfig = defineConfig({
+export default defineConfig({
   extends: [base, react],
 });
-
-export default config;

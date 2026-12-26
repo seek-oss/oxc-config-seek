@@ -2,20 +2,13 @@ import { js as jsExtensions, ts as tsExtensions } from './extensions.ts';
 
 const allExtensions = [...jsExtensions, ...tsExtensions].join(',');
 
-// The `string` annotations below are required by `isolatedDeclarations`, which
-// cannot infer template literal types, despite `no-inferrable-types`.
+export const jsGlob = `**/*.{${jsExtensions.join(',')}}`;
 
-// oxlint-disable-next-line typescript/no-inferrable-types
-export const jsGlob: string = `**/*.{${jsExtensions.join(',')}}`;
+export const tsGlob = `**/*.{${tsExtensions.join(',')}}`;
 
-// oxlint-disable-next-line typescript/no-inferrable-types
-export const tsGlob: string = `**/*.{${tsExtensions.join(',')}}`;
+export const allGlob = `**/*.{${allExtensions}}`;
 
-// oxlint-disable-next-line typescript/no-inferrable-types
-export const allGlob: string = `**/*.{${allExtensions}}`;
-
-// oxlint-disable-next-line typescript/no-inferrable-types
-export const cypressGlob: string = `**/cypress/**/*.{${allExtensions}}`;
+export const cypressGlob = `**/cypress/**/*.{${allExtensions}}`;
 
 // Frozen because this array is shared with every consumer and with our own
 // config; spread it (`[...testGlobs]`) where a mutable `files` array is needed.

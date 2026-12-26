@@ -1,9 +1,7 @@
-import { defineConfig, type OxlintConfig } from 'oxlint';
+import { defineConfig } from 'oxlint';
 
 import shared from './shared.ts';
 
-const config: OxlintConfig = defineConfig({
+export default defineConfig({
   extends: [shared],
 });
-
-export default config;

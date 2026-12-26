@@ -6,10 +6,7 @@
     "module": "nodenext",
     "target": "esnext",
     "types": ["node"],
-    "allowImportingTsExtensions": true,
-    "allowJs": false,
-    "declaration": true,
-    "isolatedDeclarations": true
+    "allowImportingTsExtensions": true
   },
   "include": ["src", "oxlint.config.ts", "oxfmt.config.ts", "tsdown.config.ts"]
 }
